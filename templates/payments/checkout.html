@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Dummy payment | Bus Booking{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <section class="card shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3">Demo payment</h1>
+        <p>{{ booking.trip.route.origin }} → {{ booking.trip.route.destination }}</p>
+        <p>Booking reference: <code>{{ booking.reference }}</code></p>
+        <p class="h4">Total: ₹{{ booking.total_fare }}</p>
+        <p class="text-muted">Your seats are held until {{ booking.hold_expires_at|date:"H:i:s" }}. This page simulates payment and does not charge money.</p>
+        <form method="post">
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+          {% for radio in form.result %}
+            <div class="form-check mb-2">
+              {{ radio.tag }}
+              <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
+            </div>
+          {% endfor %}
+          {% for error in form.result.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          <button class="btn btn-primary mt-3" type="submit">Continue</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

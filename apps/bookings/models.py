@@ -14,6 +14,7 @@ class Booking(models.Model):
     class Status(models.TextChoices):
         HELD = "held", "Held for payment"
         CONFIRMED = "confirmed", "Confirmed"
+        FAILED = "failed", "Payment failed"
         CANCELLED = "cancelled", "Cancelled"
         EXPIRED = "expired", "Hold expired"
 

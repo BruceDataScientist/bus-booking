@@ -54,3 +54,7 @@ The home page redirects to `/buses/`. Search requires a source, destination, and
 ## Stage 5: seat selection and holds
 
 Sign in and choose seats from a trip's seat map. The server accepts at most six passengers, validates passenger details, and uses a database transaction plus a conditional unique constraint to hold each selected seat for five minutes. Expired holds are released when the seat map is opened or another hold is requested.
+
+## Stage 6: dummy payment
+
+The checkout page offers simulated success and failure outcomes. A successful result confirms the booking and seats; a failed result records the payment attempt and releases the held seats. The demo never collects or charges real payment details.

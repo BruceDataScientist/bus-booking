@@ -19,7 +19,7 @@
         <div class="alert alert-success">
           <strong>Seats held for five minutes.</strong>
           Booking reference: {{ held_booking.reference }}.
-          Continue to payment when that stage is available.
+          <a href="{% url 'payments:checkout' held_booking.reference %}">Continue to payment</a>.
           Hold expires at {{ held_booking.hold_expires_at|date:"H:i:s" }}.
         </div>
       {% else %}
