@@ -62,3 +62,7 @@ The checkout page offers simulated success and failure outcomes. A successful re
 ## Stage 7: booking history and cancellation
 
 Signed-in passengers can view only their own booking history and details. Confirmed bookings can be cancelled before departure: refunds are 90% at least 24 hours before departure and 50% closer to departure. Cancelled seats are released. Confirmed bookings also have a downloadable PDF ticket.
+
+## Stage 8: staff dashboard
+
+Staff users can open `/dashboard/` for payment totals, successful booking counts, seats filled, and trips departing on a selected date. Each trip links to a passenger list. Non-staff users are redirected to the admin sign-in page.
