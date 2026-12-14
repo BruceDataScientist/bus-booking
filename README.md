@@ -46,3 +46,7 @@ To create example trips and seats for local development, run `python manage.py s
 ## Stage 3: passenger accounts
 
 Register at `/accounts/register/`, sign in at `/accounts/login/`, and edit your own name and email at `/accounts/profile/`. Logout uses a CSRF-protected POST form. Django's built-in `User` and password validators handle account storage and password security.
+
+## Stage 4: bus search
+
+The home page redirects to `/buses/`. Search requires a source, destination, and travel date; optional filters cover AC/non-AC, seater/sleeper, fare range, and departure-time range. Results include currently available seat counts. Search is open to visitors; selecting and holding seats is added in a later stage.

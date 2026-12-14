@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Search buses | Bus Booking{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-xl-10">
+    <section class="card shadow-sm mb-4">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-3">Find your bus</h1>
+        <form method="get" action="{% url 'buses:search' %}">
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.source.id_for_label }}">From</label>
+              {{ form.source }}{% for error in form.source.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.destination.id_for_label }}">To</label>
+              {{ form.destination }}{% for error in form.destination.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.departure_date.id_for_label }}">Travel date</label>
+              {{ form.departure_date }}{% for error in form.departure_date.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.comfort.id_for_label }}">Bus type</label>
+              {{ form.comfort }}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.layout.id_for_label }}">Seat layout</label>
+              {{ form.layout }}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.min_fare.id_for_label }}">Minimum fare</label>
+              {{ form.min_fare }}{% for error in form.min_fare.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.max_fare.id_for_label }}">Maximum fare</label>
+              {{ form.max_fare }}{% for error in form.max_fare.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.departure_after.id_for_label }}">Departs after</label>
+              {{ form.departure_after }}{% for error in form.departure_after.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <label class="form-label" for="{{ form.departure_before.id_for_label }}">Departs before</label>
+              {{ form.departure_before }}{% for error in form.departure_before.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+            </div>
+            {% for error in form.non_field_errors %}<div class="col-12"><div class="alert alert-danger mb-0">{{ error }}</div></div>{% endfor %}
+            <div class="col-12"><button class="btn btn-primary" type="submit">Search buses</button></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    {% if form.is_bound and form.is_valid %}
+      <h2 class="h4 mb-3">Available trips</h2>
+      {% for trip in trips %}
+        <article class="card shadow-sm mb-3">
+          <div class="card-body d-flex flex-column flex-md-row justify-content-between gap-3">
+            <div>
+              <h3 class="h5 mb-1">{{ trip.route.origin }} → {{ trip.route.destination }}</h3>
+              <p class="mb-1">{{ trip.bus.operator_name }} · {{ trip.bus.name }} · {{ trip.bus.get_comfort_display }}</p>
+              <p class="text-muted mb-0">{{ trip.departure_at|date:"D, d M Y H:i" }} – {{ trip.arrival_at|date:"H:i" }} · {{ trip.bus.get_layout_display }}</p>
+              <p class="small text-muted mb-0">{{ trip.available_seat_count }} seats currently available</p>
+            </div>
+            <div class="text-md-end align-self-md-center">
+              <div class="h5 mb-2">₹{{ trip.fare }}</div>
+              <button class="btn btn-outline-secondary" type="button" disabled>Seat selection coming next</button>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="alert alert-info">No trips match these filters. Try changing your search.</div>
+      {% endfor %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
