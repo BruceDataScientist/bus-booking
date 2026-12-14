@@ -50,3 +50,7 @@ Register at `/accounts/register/`, sign in at `/accounts/login/`, and edit your 
 ## Stage 4: bus search
 
 The home page redirects to `/buses/`. Search requires a source, destination, and travel date; optional filters cover AC/non-AC, seater/sleeper, fare range, and departure-time range. Results include currently available seat counts. Search is open to visitors; selecting and holding seats is added in a later stage.
+
+## Stage 5: seat selection and holds
+
+Sign in and choose seats from a trip's seat map. The server accepts at most six passengers, validates passenger details, and uses a database transaction plus a conditional unique constraint to hold each selected seat for five minutes. Expired holds are released when the seat map is opened or another hold is requested.

@@ -64,7 +64,7 @@
             </div>
             <div class="text-md-end align-self-md-center">
               <div class="h5 mb-2">₹{{ trip.fare }}</div>
-              <button class="btn btn-outline-secondary" type="button" disabled>Seat selection coming next</button>
+              <a class="btn btn-primary" href="{% url 'buses:seat_selection' trip.id %}">Choose seats</a>
             </div>
           </div>
         </article>

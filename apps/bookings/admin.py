@@ -8,6 +8,10 @@ class BookedSeatInline(admin.TabularInline):
     extra = 0
     readonly_fields = ("created_at",)
 
+    def has_add_permission(self, request, obj=None):
+        # Seat holds are created through the booking flow so its rules are applied.
+        return False
+
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
