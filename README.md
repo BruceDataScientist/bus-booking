@@ -27,7 +27,7 @@ python manage.py check
 ## Configuration
 
 - Local work uses `config.settings.dev` and SQLite.
-- Deployment uses `config.settings.prod`, `DJANGO_SECRET_KEY`, and `DJANGO_ALLOWED_HOSTS` environment variables.
+- Deployment uses `config.settings.prod`, PostgreSQL via `DATABASE_URL`, `DJANGO_SECRET_KEY`, and host/CSRF settings from the deployment environment.
 - Never commit `.env`, the SQLite database, or uploaded media.
 
 ## Stage 2: database models
@@ -66,3 +66,13 @@ Signed-in passengers can view only their own booking history and details. Confir
 ## Stage 8: staff dashboard
 
 Staff users can open `/dashboard/` for payment totals, successful booking counts, seats filled, and trips departing on a selected date. Each trip links to a passenger list. Non-staff users are redirected to the admin sign-in page.
+
+## Stage 9: production deployment on Render
+
+Local development continues to use SQLite. Production settings require PostgreSQL, a secret key, and secure HTTPS settings. `render.yaml` defines the web service and database; `build.sh` installs production dependencies and collects static files; Render applies database migrations before starting Gunicorn. The `/health/` endpoint checks both Django and the database connection.
+
+To deploy, push and merge the deployment branch into `dev`, then create a Blueprint in Render and connect this repository. The Blueprint follows `dev` for initial deployment; after promoting a reviewed release to `main`, change its `branch` field to `main`. Review the service plan and estimated charges before applying the Blueprint. After the first successful deploy, use the Render Shell to create an admin user with `python manage.py createsuperuser`. Add any custom domain to `DJANGO_ALLOWED_HOSTS` and its `https://` origin to `DJANGO_CSRF_TRUSTED_ORIGINS`.
+
+Run `python manage.py check --deploy --settings=config.settings.prod` from the Render Shell after the service has its generated secret, database URL, and hostname environment variables.
+
+The Blueprint uses paid plans so the database is persistent. Render documents that free web services have ephemeral filesystems and free PostgreSQL databases expire after 30 days; free services are intended for testing rather than durable production data. See [Render's free plan limitations](https://render.com/docs/free) and [Django deployment guide](https://render.com/docs/deploy-django).
