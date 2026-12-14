@@ -58,3 +58,7 @@ Sign in and choose seats from a trip's seat map. The server accepts at most six 
 ## Stage 6: dummy payment
 
 The checkout page offers simulated success and failure outcomes. A successful result confirms the booking and seats; a failed result records the payment attempt and releases the held seats. The demo never collects or charges real payment details.
+
+## Stage 7: booking history and cancellation
+
+Signed-in passengers can view only their own booking history and details. Confirmed bookings can be cancelled before departure: refunds are 90% at least 24 hours before departure and 50% closer to departure. Cancelled seats are released. Confirmed bookings also have a downloadable PDF ticket.

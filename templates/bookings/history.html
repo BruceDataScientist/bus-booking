@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My bookings | Bus Booking{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-xl-10">
+    <h1 class="h3 mb-4">My bookings</h1>
+    {% for booking in bookings %}
+      <article class="card shadow-sm mb-3">
+        <div class="card-body d-flex flex-column flex-md-row justify-content-between gap-3">
+          <div>
+            <h2 class="h5">{{ booking.trip.route.origin }} → {{ booking.trip.route.destination }}</h2>
+            <p class="mb-1">{{ booking.trip.departure_at|date:"D, d M Y H:i" }} · {{ booking.trip.bus.operator_name }}</p>
+            <p class="mb-0">Reference: {{ booking.reference }} · <span class="badge text-bg-secondary">{{ booking.get_status_display }}</span></p>
+          </div>
+          <div class="text-md-end align-self-md-center">
+            <p class="h5 mb-2">₹{{ booking.total_fare }}</p>
+            <a class="btn btn-outline-primary" href="{% url 'bookings:detail' booking.reference %}">View booking</a>
+          </div>
+        </div>
+      </article>
+    {% empty %}
+      <div class="alert alert-info">You don’t have any bookings yet. <a href="{% url 'buses:search' %}">Search buses</a>.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

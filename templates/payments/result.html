@@ -21,6 +21,7 @@
         <ul>{% for passenger in booking.seats.all %}<li>{{ passenger.passenger_name }} — seat {{ passenger.seat.seat_number }}</li>{% empty %}<li>No active passenger seats remain on this booking.</li>{% endfor %}</ul>
         <p><strong>Total:</strong> ₹{{ booking.total_fare }}</p>
         {% if payment %}<p><strong>Dummy payment:</strong> {{ payment.get_status_display }} · {{ payment.transaction_id }}</p>{% endif %}
+        {% if booking.status == "confirmed" %}<a class="btn btn-outline-primary" href="{% url 'bookings:detail' booking.reference %}">View booking and ticket</a>{% endif %}
         <a class="btn btn-primary" href="{% url 'buses:search' %}">Search buses</a>
       </div>
     </section>

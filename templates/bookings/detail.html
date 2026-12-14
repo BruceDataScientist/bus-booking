@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Booking details | Bus Booking{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <a href="{% url 'bookings:history' %}" class="text-decoration-none">← My bookings</a>
+    <section class="card shadow-sm mt-3">
+      <div class="card-body p-4">
+        <h1 class="h3">Booking details</h1>
+        <p><strong>Status:</strong> {{ booking.get_status_display }}</p>
+        <p><strong>Reference:</strong> {{ booking.reference }}</p>
+        <p><strong>Trip:</strong> {{ booking.trip.route.origin }} → {{ booking.trip.route.destination }}</p>
+        <p><strong>Bus:</strong> {{ booking.trip.bus.operator_name }} · {{ booking.trip.bus.name }}</p>
+        <p><strong>Departure:</strong> {{ booking.trip.departure_at|date:"D, d M Y H:i" }}</p>
+        <h2 class="h5 mt-4">Passengers and seats</h2>
+        <ul>{% for passenger in booking.seats.all %}<li>{{ passenger.passenger_name }}, age {{ passenger.passenger_age }} — seat {{ passenger.seat.seat_number }} ({{ passenger.get_status_display }})</li>{% empty %}<li>No passenger seats recorded.</li>{% endfor %}</ul>
+        <p><strong>Total:</strong> ₹{{ booking.total_fare }}</p>
+        {% if booking.status == "cancelled" %}<p><strong>Refund:</strong> ₹{{ booking.refund_amount }}</p>{% endif %}
+        {% if payment %}<p><strong>Payment:</strong> {{ payment.get_status_display }}</p>{% endif %}
+
+        {% if booking.status == "confirmed" %}
+          <a class="btn btn-primary" href="{% url 'bookings:ticket_pdf' booking.reference %}">Download PDF ticket</a>
+        {% endif %}
+        {% if can_cancel %}
+          <div class="alert alert-info mt-4 mb-3">Cancel at least 24 hours before departure for a 90% refund. Later cancellations before departure receive a 50% refund.</div>
+          <form method="post" action="{% url 'bookings:cancel' booking.reference %}" onsubmit="return confirm('Cancel this booking? The refund will follow the policy shown above.');">
+            {% csrf_token %}
+            <button class="btn btn-outline-danger" type="submit">Cancel booking</button>
+          </form>
+        {% elif booking.status == "confirmed" %}
+          <p class="text-muted mt-3">This trip has departed; cancellation is no longer available.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
