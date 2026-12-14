@@ -42,3 +42,7 @@ python manage.py migrate
 `makemigrations` writes versioned schema changes; `migrate` applies those changes to the local SQLite database. Active held or booked seats have a database uniqueness constraint for `(trip, seat)`.
 
 To create example trips and seats for local development, run `python manage.py seed_sample_data`. The command can be repeated safely.
+
+## Stage 3: passenger accounts
+
+Register at `/accounts/register/`, sign in at `/accounts/login/`, and edit your own name and email at `/accounts/profile/`. Logout uses a CSRF-protected POST form. Django's built-in `User` and password validators handle account storage and password security.
