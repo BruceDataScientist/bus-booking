@@ -29,3 +29,16 @@ python manage.py check
 - Local work uses `config.settings.dev` and SQLite.
 - Deployment uses `config.settings.prod`, `DJANGO_SECRET_KEY`, and `DJANGO_ALLOWED_HOSTS` environment variables.
 - Never commit `.env`, the SQLite database, or uploaded media.
+
+## Stage 2: database models
+
+The built-in Django `User` model is used for passengers and administrators. Bus, seat, route, trip, booking, booked-seat, and payment tables are defined in their respective apps. After changing a model, create and apply its migration:
+
+```powershell
+python manage.py makemigrations
+python manage.py migrate
+```
+
+`makemigrations` writes versioned schema changes; `migrate` applies those changes to the local SQLite database. Active held or booked seats have a database uniqueness constraint for `(trip, seat)`.
+
+To create example trips and seats for local development, run `python manage.py seed_sample_data`. The command can be repeated safely.

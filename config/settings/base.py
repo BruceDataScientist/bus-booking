@@ -18,11 +18,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "apps.accounts",
-    "apps.buses",
-    "apps.bookings",
-    "apps.payments",
-    "apps.dashboard",
+    "apps.accounts.apps.AccountsConfig",
+    "apps.buses.apps.BusesConfig",
+    "apps.bookings.apps.BookingsConfig",
+    "apps.payments.apps.PaymentsConfig",
+    "apps.dashboard.apps.DashboardConfig",
 ]
 
 MIDDLEWARE = [
