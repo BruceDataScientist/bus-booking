@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Virtual environments and local secrets
+myenv/
+.venv/
+.env
+
+# User uploaded files and collected static files
+media/
+staticfiles/
+
+# Editors and test artifacts
+.idea/
+.vscode/
+.pytest_cache/
+coverage.xml
+htmlcov/
+

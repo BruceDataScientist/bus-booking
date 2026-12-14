@@ -1,0 +1,6 @@
+# Shared application dependencies. Install with: pip install -r requirements.txt
+Django>=5.2,<6.0
+python-dotenv>=1.0,<2.0
+Pillow>=10.0,<13.0
+reportlab>=4.0,<6.0
+whitenoise>=6.8,<7.0
