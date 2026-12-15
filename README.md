@@ -76,3 +76,37 @@ To deploy, push and merge the deployment branch into `dev`, then create a Bluepr
 Run `python manage.py check --deploy --settings=config.settings.prod` from the Render Shell after the service has its generated secret, database URL, and hostname environment variables.
 
 The Blueprint uses paid plans so the database is persistent. Render documents that free web services have ephemeral filesystems and free PostgreSQL databases expire after 30 days; free services are intended for testing rather than durable production data. See [Render's free plan limitations](https://render.com/docs/free) and [Django deployment guide](https://render.com/docs/deploy-django).
+
+## Stage 10: Docker deployment
+
+`Dockerfile` builds a non-root Gunicorn image. `compose.yaml` runs that image with PostgreSQL and persistent database, static-file, and media volumes. A one-shot `migrate` service applies migrations and collects static files. The optional Caddy service provides HTTPS when a domain points to the Docker host.
+
+### Local Docker test in WSL
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`: set `DJANGO_SECRET_KEY` to a generated secret and replace `POSTGRES_PASSWORD` with a long random alphanumeric value. For local HTTP testing, keep `DJANGO_SECURE_SSL_REDIRECT=False` and `DJANGO_SECURE_COOKIES=False`.
+
+```bash
+docker compose build
+docker compose run --rm migrate
+docker compose up -d web
+docker compose exec web python manage.py createsuperuser
+```
+
+Open `http://localhost:8000/`. The database and uploaded media are stored in named volumes, which remain when you run `docker compose down`.
+
+### HTTPS deployment on a Docker host
+
+Set `DOMAIN` to a DNS name pointing at the host, include that domain in `DJANGO_ALLOWED_HOSTS`, and set `DJANGO_CSRF_TRUSTED_ORIGINS` to its `https://` origin. Set `DJANGO_SECURE_SSL_REDIRECT=True` and `DJANGO_SECURE_COOKIES=True` in `.env`, then run:
+
+```bash
+docker compose build
+docker compose run --rm migrate
+docker compose --profile https up -d web caddy
+docker compose exec web python manage.py createsuperuser
+```
+
+Caddy serves HTTPS on ports 80 and 443 and proxies requests to the app. The app port is bound to localhost so public traffic goes through the HTTPS proxy. Check service status with `docker compose ps` and logs with `docker compose logs -f web`. Back up the PostgreSQL volume regularly; container volumes protect data from container replacement but are not a backup system.

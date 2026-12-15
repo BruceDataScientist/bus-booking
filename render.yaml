@@ -29,3 +29,9 @@ services:
         fromDatabase:
           name: bus-booking-db
           property: connectionString
+      - key: DJANGO_DATABASE_SSL_REQUIRE
+        value: "true"
+      - key: DJANGO_SECURE_SSL_REDIRECT
+        value: "true"
+      - key: DJANGO_SECURE_COOKIES
+        value: "true"
